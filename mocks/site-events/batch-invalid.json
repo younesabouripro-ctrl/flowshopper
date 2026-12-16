@@ -1,0 +1,93 @@
+{
+ "events": [
+  {
+   "type": "recommendation_shown",
+   "session_id": "73ab4876-7734-d7c1-c7fd-e805ec99108d",
+   "occurred_at": "hier soir",
+   "user_id": "V-0574",
+   "feature": "buy_again",
+   "product_ids": [
+    "FS-0091",
+    "FS-0084",
+    "FS-0164",
+    "FS-0149",
+    "FS-0027"
+   ],
+   "simulated": true
+  },
+  {
+   "type": "recommendation_shown",
+   "session_id": "73ab4876-7734-d7c1-c7fd-e805ec99108d",
+   "occurred_at": "hier soir",
+   "user_id": "V-0574",
+   "feature": "picked_for_you",
+   "product_ids": [
+    "FS-0091",
+    "FS-0084",
+    "FS-0164",
+    "FS-0149",
+    "FS-0027"
+   ],
+   "simulated": true
+  },
+  {
+   "type": "cart_item_added",
+   "occurred_at": "2026-12-02T08:51:02Z",
+   "user_id": "V-0574",
+   "product_id": "FS-0091",
+   "quantity": 1,
+   "source": "usual_basket",
+   "simulated": true
+  },
+  {
+   "type": "cart_item_added",
+   "session_id": "73ab4876-7734-d7c1-c7fd-e805ec99108d",
+   "occurred_at": "2026-12-02T08:51:08Z",
+   "user_id": "V-0574",
+   "product_id": 42,
+   "quantity": 1,
+   "source": "usual_basket",
+   "simulated": true
+  },
+  {
+   "type": "page_exploded",
+   "session_id": "73ab4876-7734-d7c1-c7fd-e805ec99108d",
+   "occurred_at": "2026-12-02T08:51:25Z",
+   "user_id": "V-0574",
+   "product_id": "FS-0050",
+   "quantity": 1,
+   "source": "usual_basket",
+   "simulated": true
+  },
+  {
+   "type": "page_exploded",
+   "session_id": "73ab4876-7734-d7c1-c7fd-e805ec99108d",
+   "occurred_at": "2026-12-02T08:51:54Z",
+   "user_id": "V-0574",
+   "product_id": "FS-0406",
+   "simulated": true
+  },
+  {
+   "type": "product_viewed",
+   "session_id": "73ab4876-7734-d7c1-c7fd-e805ec99108d",
+   "occurred_at": "2026-12-02T08:52:19Z",
+   "user_id": "V-0574",
+   "product_id": 42,
+   "simulated": true
+  },
+  {
+   "type": "recommendation_shown",
+   "occurred_at": "2026-12-02T08:52:22Z",
+   "user_id": "V-0574",
+   "feature": "similar",
+   "product_ids": [
+    "FS-0091",
+    "FS-0084",
+    "FS-0164",
+    "FS-0149",
+    "FS-0027"
+   ],
+   "simulated": true
+  }
+ ]
+}

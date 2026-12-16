@@ -1,0 +1,57 @@
+name: CI Web
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    name: Tests unitaires + couverture (≥ 60 %)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # Échoue si la couverture passe sous 60 % (seuils dans server/ et web/vitest config)
+      - run: npm run test:coverage
+      # Le mock du service de recommandation respecte CONTRACT.md
+      - run: npm run test:mock
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: couverture
+          path: |
+            server/coverage
+            web/coverage
+
+  e2e:
+    name: Tests e2e (ordinateur + smartphone) et accessibilité (axe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # security.ubuntu.com est parfois injoignable : on réessaie l'installation jusqu'à 3 fois.
+      - name: Installer Chromium (3 essais)
+        run: |
+          for i in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Essai $i raté, nouvel essai dans 30 s"; sleep 30
+          done
+          exit 1
+      - run: npm run test:e2e
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rapport-playwright
+          path: playwright-report

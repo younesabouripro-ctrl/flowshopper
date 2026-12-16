@@ -1,0 +1,30 @@
+{
+  "name": "flowshopper",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Flowshopper — épicerie en ligne de Tom Nook (partie Web)",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "seed": "npm run seed -w server",
+    "build": "npm run build -w web",
+    "test": "npm run test -w server && npm run test -w web",
+    "test:coverage": "npm run test:coverage -w server && npm run test:coverage -w web",
+    "test:e2e": "playwright test",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "mock:reco": "node mocks/reco-api/server.mjs",
+    "test:mock": "node --test mocks/reco-api/server.test.mjs",
+    "simulate": "npm run simulate -w server --"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.0",
+    "concurrently": "^9.1.0"
+  }
+}
