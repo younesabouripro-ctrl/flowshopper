@@ -129,3 +129,5 @@ Détails : [`docs/TESTING.md`](docs/TESTING.md).
 | Zied | AI | Service de recommandation ; mock `mocks/reco-api` et ses tests |
 | Ahmed | AI | Service de recommandation : `buy_again` (« N'oubliez pas… »), `picked_for_you` |
 | Younes | AI | Service de recommandation : produits similaires et « Remplacer par… » |
+
+> Les jeux de données utilisés sont fournis par Epitech et ne sont pas inclus dans ce dépôt.
